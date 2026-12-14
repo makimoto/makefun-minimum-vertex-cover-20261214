@@ -1,4 +1,18 @@
-"""Exact minimum vertex cover on graphs with up to 40 vertices."""
+"""Exact minimum vertex cover on graphs with up to 40 vertices.
+
+The batch (T graphs, N <= 40) is read from the single file in the input
+directory (MAKEFUN_INPUT_DIR, fallback /input) and each graph's minimum
+vertex cover size is written to <stem>.out in the output directory
+(MAKEFUN_OUTPUT_DIR, fallback /output).
+
+Method: min vertex cover = N - max independent set.  Each graph is split
+into connected components; degree 0/1 stripping and degree-2 folding
+reduce a component before branch-and-bound on bitmask adjacency.  The
+bound is a greedy clique cover of the remaining graph (triangles first;
+the grouping is reused by the expansion), backed by a matching bound.
+Cubic components go through a cap-bounded branch returning
+min(cap, optimum).  All bounds are exact, so results are optima.
+"""
 
 import os
 import sys

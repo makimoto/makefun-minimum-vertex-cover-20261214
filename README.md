@@ -66,6 +66,12 @@ The solver was validated beyond the competition's public examples:
 - adversarial review rounds checked the folding invariant, the
   cap-branch contract, and the clique-grouping reuse for soundness.
 
+## Repository layout
+
+- `main.py` — the solver (the entry point the grader runs).
+- `README.md` — this document.
+- `LICENSE` — MIT license.
+
 ## Performance notes
 
 Startup dominates at this problem size: a do-nothing Python 3.13 program
