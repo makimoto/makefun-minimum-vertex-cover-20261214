@@ -195,17 +195,15 @@ def cover(s, adj, cap=UNCAPPED, bit=BIT):
     return min(cap, cost)
 
 
-def minimum_cover(adj):
-    return cover((1 << (len(adj) - 1)) - 1, adj.copy())
-
-
 def main(bit=BIT):
     if len(sys.argv) == 1:
         input_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
         output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
         (name,) = os.listdir(input_dir)
         source = os.path.join(input_dir, name)
-        target = os.path.join(output_dir, name[:-3] + ".out")
+        # splitext, not name[:-3]: robust to any input extension (AWS Quick
+        # review, 2026-12-14). <id>.in -> <id>.out either way.
+        target = os.path.join(output_dir, os.path.splitext(name)[0] + ".out")
     else:
         source, target = sys.argv[1:]
 
